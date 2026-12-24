@@ -78,3 +78,19 @@ No modules.
 | Name | Description |
 |------|-------------|
 | <a name="output_databricks_workspace_details"></a> [databricks\_workspace\_details](#output\_databricks\_workspace\_details) | n/a |
+
+## Terraform policy
+
+[`policies`](./policies) holds a [Terraform policy](https://developer.hashicorp.com/terraform/policy) for
+the resource this module manages. In an HCP Terraform or Terraform Enterprise policy set it checks every
+plan, whichever module or resource block a resource comes from.
+
+| Policy | Resource | What it asks for |
+|--------|----------|------------------|
+| `workspace_not_public` | `azurerm_databricks_workspace` | Set `public_network_access_enabled` to false, so that people reach the workspace through a private endpoint and not from the internet. Ignore this for a workspace that has to be public. |
+
+It warns and never stops a run, and the module works the same without it. To use it, copy the folder at a
+release tag into the repository behind your policy set, and raise `enforcement_level` if it should stop a
+run. It needs Terraform 1.17 or later. The
+[Terraform policy standards](https://libredevops.org/docs/documents/terraform-policy-standards) say how
+it is written.
